@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>UWED — Калькулятор триместра</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;background:#f5f7fb}
+    .box{max-width:420px;margin:40px auto;background:#fff;padding:20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    h1{text-align:center;font-size:18px}
+    label{font-size:13px;color:#555;display:block;margin-bottom:6px}
+    select,input{width:100%;padding:12px;font-size:15px;border-radius:10px;border:1px solid #dcdfea;margin-bottom:14px}
+    .result{background:#f0f3ff;padding:14px;border-radius:12px;text-align:center;font-weight:700;font-size:18px}
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>UWED — Калькулятор суммы триместра</h1>
+
+  <label>Курс студента</label>
+  <select id="course">
+    <option value="1">1 курс</option>
+    <option value="2">2 курс</option>
+    <option value="3">3 курс</option>
+    <option value="4">4 курс</option>
+  </select>
+
+  <label>Количество кредитов</label>
+  <input type="number" id="credits" placeholder="Например: 28">
+
+  <div class="result" id="total">Общая сумма: 0 сум</div>
+</div>
+
+<script>
+  const PRICES = {1:490500,2:395700,3:395700,4:395700};
+  const c=document.getElementById("course");
+  const cr=document.getElementById("credits");
+  const t=document.getElementById("total");
+
+  function calc(){
+    const sum=(Number(cr.value)||0)*PRICES[c.value];
+    t.textContent="Общая сумма: "+sum.toLocaleString("ru-RU")+" сум";
+  }
+
+  c.onchange=calc;
+  cr.oninput=calc;
+</script>
+
+</body>
+</html>

@@ -7,10 +7,11 @@
   <style>
     body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;background:#f5f7fb}
     .box{max-width:420px;margin:40px auto;background:#fff;padding:20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-    h1{text-align:center;font-size:18px}
+    h1{text-align:center;font-size:18px;margin-bottom:18px}
     label{font-size:13px;color:#555;display:block;margin-bottom:6px}
     select,input{width:100%;padding:12px;font-size:15px;border-radius:10px;border:1px solid #dcdfea;margin-bottom:14px}
     .result{background:#f0f3ff;padding:14px;border-radius:12px;text-align:center;font-weight:700;font-size:18px}
+    .note{text-align:center;font-size:12px;color:#777;margin-top:10px}
   </style>
 </head>
 <body>
@@ -27,24 +28,37 @@
   </select>
 
   <label>Количество кредитов</label>
-  <input type="number" id="credits" placeholder="Например: 28">
+  <input type="number" id="credits" min="0" step="0.5" placeholder="Например: 28">
 
   <div class="result" id="total">Общая сумма: 0 сум</div>
+
+  <div class="note">
+    1–2 курс — 562 500 сум • 3–4 курс — 455 000 сум
+  </div>
 </div>
 
 <script>
-  const PRICES = {1:490500,2:395700,3:395700,4:395700};
-  const c=document.getElementById("course");
-  const cr=document.getElementById("credits");
-  const t=document.getElementById("total");
+  // ЦЕНА 1 КРЕДИТА
+  const PRICES = {
+    1: 562500, // 562.500
+    2: 562500, // 562.500
+    3: 455000, // 455.000
+    4: 455000  // 455.000
+  };
 
-  function calc(){
-    const sum=(Number(cr.value)||0)*PRICES[c.value];
-    t.textContent="Общая сумма: "+sum.toLocaleString("ru-RU")+" сум";
+  const courseEl = document.getElementById("course");
+  const creditsEl = document.getElementById("credits");
+  const totalEl = document.getElementById("total");
+
+  function calculate() {
+    const course = courseEl.value;
+    const credits = Number(creditsEl.value) || 0;
+    const sum = credits * PRICES[course];
+    totalEl.textContent = "Общая сумма: " + sum.toLocaleString("ru-RU") + " сум";
   }
 
-  c.onchange=calc;
-  cr.oninput=calc;
+  courseEl.addEventListener("change", calculate);
+  creditsEl.addEventListener("input", calculate);
 </script>
 
 </body>
